@@ -1,6 +1,6 @@
 ---
-name: EXPLORE
-description: use when the user wants to explore/brainstorm an idea, new feature on a new or existing project. Guides the user to clarify requirements before proposing a solution. 
+name: explore
+description: Use when the user wants to explore an idea or feature in a new or existing project, clarifying requirements before proposing a solution.
 ---
 
 ## Purpose
