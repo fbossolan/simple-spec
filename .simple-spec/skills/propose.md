@@ -44,10 +44,16 @@ Do not implement application code, modify permanent specifications, or modify un
    - Functional specification.
    - Technical specification.
    - Error handling and edge cases.
-   - Testing and verification strategy.
    - Risks, constraints, assumptions, and unresolved decisions.
+   - **Validation Strategy (always the final section):** list the automated commands to run for final verification, the manual checks that require user participation, the expected outcomes/pass criteria, and any prerequisites or environment limitations. Keep this strategy concise and executable. Do not claim validation has already happened.
 6. Keep functional and technical content clearly separated. Use the configured permanent templates as references where applicable, respecting customized sections and structure; include only sections relevant to this change. Do not invent content to fill a section.
-7. Create or update `tasks.md` as an ordered Markdown checklist. Each task must be actionable, have a clear outcome and verifiable completion criteria, be small enough to implement and verify, respect dependencies, and link to a proposal requirement or section when practical. Include testing or other verification work where appropriate. Do not mark tasks complete during the Propose phase.
+7. Create or update `tasks.md` as an ordered Markdown checklist. Give every implementation task a unique, stable identifier within the change (for example, `T01`, `T02`) and a clear outcome. Under each task, add separate unchecked subtasks for implementation and validation. Make the validation subtask specific and testable, and align it with the proposal's validation strategy. Include the relevant command or manual check when useful; avoid generic entries such as “test it”. Example:
+   ```markdown
+   - [ ] T01 — Add the account lookup endpoint
+     - [ ] Implement lookup and not-found handling.
+     - [ ] Validate success and not-found responses: `pytest tests/api/test_accounts.py`.
+   ```
+   Keep task-level checks concise; do not duplicate the entire final validation strategy in `tasks.md`. Do not mark any task complete during Propose.
 8. Present the proposal, task list, assumptions, and unresolved decisions for review. Request explicit user approval of the proposal and task plan before Implement. Stop at this phase.
 
 ## Rules and constraints
@@ -57,7 +63,7 @@ Do not implement application code, modify permanent specifications, or modify un
 - Keep the proposal limited to this change and avoid generic tasks such as “make everything work.”
 
 ## Completion criteria
-`proposal.md` explains what should change and why, the functional and technical decisions, scope, risks, and how success will be verified. `tasks.md` is an ordered, actionable checklist with completion criteria. The user has been shown both and asked for explicit approval before implementation.
+`proposal.md` explains what should change and why, the functional and technical decisions, scope, risks, and ends with a usable `Validation Strategy` section. `tasks.md` contains uniquely identified implementation tasks, each with separate unchecked implementation and validation subtasks. The user has been shown both and asked for explicit approval before implementation.
 
 ## User-facing output
 In the configured language, identify the change workspace; summarize the proposal, task plan, assumptions, and unresolved decisions; and ask for explicit approval. State any limitations. Do not claim that implementation or verification has occurred.
