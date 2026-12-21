@@ -1,6 +1,6 @@
 ---
-name: PROPOSE
-description: Creates a solution approach based on the exploration notes from the EXPLORE phase, creating a proposal and the tasks to implement it.
+name: propose
+description: Create a reviewable solution proposal and implementation task plan based on the Explore notes.
 ---
 
 ## Purpose
@@ -10,7 +10,7 @@ Turn exploration findings into a reviewable functional and technical proposal an
 Use only when the user explicitly invokes **Propose** or approves moving from Explore to Propose. Do not start Implement automatically. If the exploration phase is completed, you can guide the user to start the proposal phase of the workflow.
 
 ## Required inputs
-- The selected change's from the `notes.md` file created in the previous phase.
+- The selected change's `notes.md` file created during the Explore phase.
 - `.simple-spec/config.yaml`.
 - Relevant project code and documentation for context.
 - Existing permanent functional and technical specifications, when available.
