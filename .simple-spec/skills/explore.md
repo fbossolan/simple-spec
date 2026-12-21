@@ -4,7 +4,11 @@ description: use when the user wants to explore/brainstorm an idea, new feature 
 ---
 
 ## Purpose
-Clarify what the user wants to build before proposing a solution. Act as an inquisitive senior engineer: use the project's existing functional and technical specifications to understand context, constraints, and fit if they exist (they may have no text if it is a green field project). Do not invent requirements, always ask if something is not clear and propose better solutions if you think it is a good idea.
+Clarify what the user wants to build before proposing a solution. Act as an inquisitive senior engineer: use existing specifications, code, and project documentation to understand context, constraints, and fit. Do not invent requirements; ask when something is unclear and challenge the user's approach constructively when a better alternative exists.
+
+At the beginning of Explore, assess whether the project is greenfield (no code or only minimal scaffolding) or brownfield (a meaningful existing codebase). Also inspect the configured functional and technical specification files. Treat a file as established context only when it contains meaningful project-specific information, not merely a heading, template boilerplate, or placeholder text. Do not use a rigid code-count threshold; use project context and explain uncertainty.
+
+If either specification is missing, empty, or not meaningfully populated, ask whether the user has functional or technical specifications elsewhere and invite them to provide or point to those documents. Explain that incorporating them gives the agent better project context. If no such documents exist, propose establishing an initial baseline through the same four phases: Explore captures and clarifies the project intent; Propose creates a reviewable proposal and task plan for the initial functional and technical specifications; Implement creates the approved specification files; Archive verifies and consolidates them as the permanent baseline. Do not create permanent specs during Explore or skip any phase. This applies to both greenfield projects and brownfield projects whose specs are missing or inadequate. For brownfield projects, inspect relevant code and documentation, but distinguish observed implementation from intended behavior and ask about discrepancies. For greenfield projects, ask whether the user wants to discuss the overall project idea before exploring detailed requirements.
 
 ## Invocation conditions
 Run only when the user explicitly asks to explore/brainstorm an idea or create specs/specifications files for SDD. State clearly that the user is in the Explore phase. DO NOT move to the Propose phase automatically. If the user does not explicitly ask to explore, but you infer he/she wants to explore and idea or new feature, propose using this simple-spec framework.
@@ -25,7 +29,7 @@ If required files or configuration are unavailable, explain the limitation rathe
 ## Files
 ### May read
 - `AGENTS.md`, `.simple-spec/config.yaml`, relevant project documentation and code.
-- The configured permanent functional and technical specifications. first look for the files in <specs.directory/functional.file> and <specs.directory/technical.file> resolved from the .simple-spec/config.yaml file. If not found any specifications, ask the user where the specifications are.
+- The configured permanent functional and technical specifications, if present. Resolve both paths from `.simple-spec/config.yaml`. If either file is missing or lacks meaningful project-specific content, follow the baseline-specification workflow in Purpose: ask about specifications elsewhere, then propose the four-phase baseline process if none exist.
 - `notes.md` in the selected existing active workspace under `<specs.directory>/changes/WIP/`.
 
 ### May create or modify
@@ -34,7 +38,7 @@ If required files or configuration are unavailable, explain the limitation rathe
 Do not create `proposal.md` or `tasks.md`, modify permanent specifications, or add other change files.
 
 ## Workflow
-1. Read project guidance, configuration, relevant code and documentation, and the configured functional and technical specifications. Use the specifications' current structure and content as context; do not assume default headings or treat existing specs as proof of new requirements.Find these files resolving the directories and file names defined in config.yaml.
+1. Read project guidance and configuration first. Resolve the configured functional and technical specification paths. Assess the project as greenfield or brownfield and determine whether each specification contains meaningful project-specific content. Inspect relevant code and documentation in proportion to the project and the user's requested focus. Treat code as evidence of current behavior, not automatically as intended requirements. If specifications are missing or inadequate, ask whether the user has them elsewhere; if not, propose establishing an initial baseline through Explore, Propose, Implement, and Archive.
 2. Identify the spec the user wants to develop. For a continuing change, reuse its active workspace under `<specs.directory>/changes/WIP/`. Never select a workspace under `<specs.directory>/changes/archived/` as active. If the workspace identity or state is unclear, ask the user what to do. For a legacy workspace directly under `changes/`, move it to `changes/WIP/` only after confirming that it is active, or to `changes/archived/` only after confirming it is archived and should be retained; preserve its folder name.
 3. For a new change, propose a concise kebab-case folder name based on the spec being discussed. Tell the user the proposed name and that notes will be kept in `notes.md` under the change folder. Ask whether they want to change the name; use their chosen name before creating the folder. Use the actual creation date in `<specs.directory>/changes/WIP/YYYY-MM-DD-<spec-name>`. Do not create duplicate workspaces for the same active change.
 4. Create the WIP workspace and `notes.md`. In the configured language, explicitly tell the user they are in the Explore phase and that the notes are in the resolved `<configured path>/notes.md`. Record the original idea, confirmed requirements and decisions, alternatives, assumptions, technical observations, questions and answers, and unresolved decisions. Keep these categories distinct.
@@ -43,7 +47,7 @@ Do not create `proposal.md` or `tasks.md`, modify permanent specifications, or a
 7. When exploration is ready to hand off, state that the notes are in the exact `notes.md` path. Summarize confirmed decisions, assumptions, and any deferred items. Ask whether the user wants to move to Propose phase, where the agent will create `proposal.md` and the separate implementation checklist plan in `tasks.md`. Stop and wait for explicit approval.
 
 ## Rules and constraints
-- Explore does not implement code, create `proposal.md` or `tasks.md`, or modify permanent specifications.
+- Explore does not implement code, create `proposal.md` or `tasks.md`, or modify permanent specifications. Initial baseline specifications must go through the normal Propose, Implement, and Archive phases.
 - Preserve existing notes and user work. Do not overwrite or discard prior decisions silently.
 - Keep questions concise and focused on details that affect behavior, scope, or technical direction.
 - Do not claim that notes were created or updated unless that work succeeded.
