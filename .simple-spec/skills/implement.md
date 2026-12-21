@@ -39,9 +39,9 @@ Preserve all existing user changes. Implement only the selected approved proposa
 
 ## Workflow
 1. Resolve the selected active change under `changes/WIP/` and confirm the current proposal and task plan have explicit user approval. Never implement a workspace under `changes/archived/`. For a legacy workspace directly under `changes/`, move it to WIP only after confirming it is active. If it is confirmed archived and the user wants it retained, move it to `changes/archived/` without implementing it. A clear user request to begin Implement can serve as approval only when it refers to the proposal and plan already presented; if workspace state or approval is uncertain, ask the user what to do.
-2. Read the proposal, checklist, relevant code and docs, and permanent specifications at configured paths when present. Identify the next incomplete task and its dependencies and completion criteria. For an approved initial-baseline task, create the configured specification files from the reviewed content in `proposal.md`, applying agreed template adaptations. Do not silently replace meaningful existing specifications; pause if the proposal and current files conflict.
+2. Read the proposal, checklist, relevant code and docs, and permanent specifications at configured paths when present. Identify task dependencies and completion criteria. For an approved initial-baseline task, create the configured specification files from the reviewed content in `proposal.md`, applying agreed template adaptations. Do not silently replace meaningful existing specifications; pause if the proposal and current files conflict.
 3. Implement the smallest coherent unit within the approved scope. Preserve unrelated work and avoid unrelated refactoring.
-4. Validate each task incrementally before moving to the next task. Run the task's planned checks from `tasks.md` and the proposal, plus any additional relevant checks needed to establish its completion criteria. Compare actual results with the criteria. Do not claim a command ran if it did not, hide failures, or remove tests to make the change pass.
+4. Validate each task incrementally as its implementation is completed. Run the task's planned checks from `tasks.md` and the proposal, plus any additional relevant checks needed to establish its completion criteria. Compare actual results with the criteria. Do not claim a command ran if it did not, hide failures, or remove tests to make the change pass.
 5. Update the two subtasks independently in `tasks.md`: check the implementation subtask only when the work is complete, and check the validation subtask only after its checks pass. Record concise, reproducible evidence directly under the validation subtask, such as the exact command and result. Example:
    ```markdown
    - [x] T01 — Add the account lookup endpoint
@@ -50,8 +50,17 @@ Preserve all existing user changes. Implement only the selected approved proposa
        Evidence: `pytest tests/api/test_accounts.py` — 8 passed.
    ```
    For manual checks, record what was checked, who performed it when known, and the observed outcome. A checked box alone is not evidence. If implementation is complete but validation fails or cannot be performed, leave the validation subtask unchecked, preserve the actual evidence/result, and report the blocker. Do not mark the parent task complete until both subtasks are checked.
-6. Repeat for the next task only while the approved scope remains clear. If implementation reveals an important ambiguity or contradiction, pause and ask. If the proposal must change materially, obtain user approval and update `proposal.md` and `tasks.md` before continuing.
+6. Continue with remaining tasks while respecting dependencies and the parallel-execution rules below. If implementation reveals an important ambiguity or contradiction, pause and ask. If the proposal must change materially, obtain user approval and update `proposal.md` and `tasks.md` before continuing.
 7. Summarize changed files, completed and incomplete tasks, commands actually run and their results, and remaining limitations. Ask for explicit approval before Archive. Stop at this phase.
+
+## Parallel Execution and Orchestration
+- Before implementation, analyze task dependencies and identify which tasks can safely run independently.
+- Tasks with dependencies must respect their defined execution order. Independent tasks may be delegated to subagents and executed in parallel when subagents are available.
+- Use the main agent to orchestrate execution: assign clearly scoped tasks, provide each subagent with the relevant proposal context, requirements, and acceptance criteria, and track progress.
+- Avoid parallel execution when tasks modify overlapping files, depend on shared mutable state, or could introduce integration conflicts.
+- Each subagent must implement and validate its assigned task, recording results and evidence in the corresponding `tasks.md` entry. Coordinate checklist updates to avoid conflicting edits.
+- The main agent is responsible for reviewing subagent results, resolving integration issues, checking that all changes fit the approved proposal, and ensuring the final validation succeeds.
+- If subagents are unavailable, execute tasks sequentially without changing the approved task plan.
 
 ## Rules and constraints
 - Stay within the approved proposal; do not silently change requirements or architecture.
