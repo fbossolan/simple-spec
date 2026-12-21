@@ -62,7 +62,7 @@ Preserve all existing user changes. Implement only the selected approved proposa
 - Preserve existing user changes and avoid unrelated refactoring.
 
 ## Completion criteria
-The change is ready for review when every mandatory task's implementation and validation subtasks are complete, with evidence and known results for the validation. If a task is blocked, incomplete, or a relevant check could not run, explicitly report it; do not present the change as ready for Archive. If a task is blocked, incomplete, or a relevant check could not run, explicitly report it; do not present the change as ready for Archive.
+The change is ready for review when every mandatory task's implementation and validation subtasks are complete, with evidence and known results for the validation. If a task is blocked, incomplete, or a relevant check could not run, explicitly report it; do not present the change as ready for Archive.
 
 ## User-facing output
 In the configured language, report changed files, task status, verification commands actually run and their actual results, and remaining limitations. Ask for explicit approval before Archive. Never report unverified success.
