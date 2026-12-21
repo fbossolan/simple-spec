@@ -31,14 +31,15 @@ If required inputs or approval cannot be confirmed, explain what is missing and 
 
 ### May create or modify
 - Application files needed for approved tasks.
+- The configured permanent functional and technical specification files only when the approved proposal explicitly establishes the initial baseline and the corresponding files are missing or not meaningfully populated. Create them from the approved proposal, following approved template adaptations; preserve meaningful existing content.
 - The selected `tasks.md`, to record progress and verified completion.
 - `proposal.md` only when a material change is explicitly approved by the user; record the agreed change while preserving prior decisions and traceability.
 
-Preserve all existing user changes. Implement only the selected approved proposals under `changes/WIP/`; do not modify archived or unrelated change workspaces or permanent specifications in this phase.
+Preserve all existing user changes. Implement only the selected approved proposals under `changes/WIP/`; do not modify archived or unrelated change workspaces. Permanent specifications may be created only for an explicitly approved initial-baseline proposal; ordinary changes must not modify them in Implement.
 
 ## Workflow
 1. Resolve the selected active change under `changes/WIP/` and confirm the current proposal and task plan have explicit user approval. Never implement a workspace under `changes/archived/`. For a legacy workspace directly under `changes/`, move it to WIP only after confirming it is active. If it is confirmed archived and the user wants it retained, move it to `changes/archived/` without implementing it. A clear user request to begin Implement can serve as approval only when it refers to the proposal and plan already presented; if workspace state or approval is uncertain, ask the user what to do.
-2. Read the proposal, checklist, relevant code and docs, and permanent specifications at configured paths. Identify the next incomplete task and its dependencies and completion criteria.
+2. Read the proposal, checklist, relevant code and docs, and permanent specifications at configured paths when present. Identify the next incomplete task and its dependencies and completion criteria. For an approved initial-baseline task, create the configured specification files from the reviewed content in `proposal.md`, applying agreed template adaptations. Do not silently replace meaningful existing specifications; pause if the proposal and current files conflict.
 3. Implement the smallest coherent unit within the approved scope. Preserve unrelated work and avoid unrelated refactoring.
 4. Run relevant tests and verification commands for the task. Compare the actual result with its stated completion criteria and the proposal. Do not claim a command ran if it did not, hide failures, or remove tests to make the change pass.
 5. Mark a task complete in `tasks.md` only after its completion criteria have been verified. Record useful verification evidence or results in the task entry/checklist. If work is incomplete or verification fails, leave it unchecked and report the state accurately.
@@ -47,6 +48,7 @@ Preserve all existing user changes. Implement only the selected approved proposa
 
 ## Rules and constraints
 - Stay within the approved proposal; do not silently change requirements or architecture.
+- Do not create initial permanent specifications unless their creation is explicitly included in the approved proposal and task plan.
 - Do not mark tasks complete merely because code was written. A task is complete only after its stated criteria are verified.
 - Do not hide failing checks or claim tests passed without evidence. If a relevant check cannot be run, say why and leave affected work incomplete unless its criteria can be verified another way that the proposal permits.
 - Do not remove existing tests merely to make implementation pass.
