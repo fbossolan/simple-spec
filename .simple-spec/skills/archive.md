@@ -13,7 +13,7 @@ Use only when the user explicitly invokes **Archive** for a completed change. Do
 - The selected change's `proposal.md` and `tasks.md`.
 - Evidence that all mandatory tasks are complete and relevant verification results/tests are ok.
 - `.simple-spec/config.yaml`.
-- The current implementation and configured permanent specifications.
+- The current implementation and configured permanent specifications. For an initial-baseline change, the specification files created during Implement are the candidate baseline to review and consolidate.
 - Explicit user approval to archive this change.
 If any required input, approval, or file cannot be confirmed, explain the limitation and stop before consolidation or cleanup.
 
@@ -39,7 +39,7 @@ If any required input, approval, or file cannot be confirmed, explain the limita
 Do not modify or delete unrelated active or archived changes. Do not change application code in Archive.
 
 ## Preconditions
-Before changing permanent specifications, confirm all mandatory tasks are complete, relevant tests or verification were executed and their results are known, there are no unresolved mandatory decisions, and the user explicitly approved Archive. A clear current user request to Archive the identified, completed change is explicit approval; do not treat approval to Implement as Archive approval. Do not archive incomplete changes.
+Before changing permanent specifications, confirm all mandatory tasks are complete, relevant tests or verification were executed and their results are known, there are no unresolved mandatory decisions, and the user explicitly approved Archive. For initial-baseline work, verify that the configured functional and technical files exist and reflect the approved proposal and relevant implementation evidence before treating them as the permanent baseline. A clear current user request to Archive the identified, completed change is explicit approval; do not treat approval to Implement as Archive approval. Do not archive incomplete changes.
 
 ## Workflow
 ### 1. Resolve configuration and the change
