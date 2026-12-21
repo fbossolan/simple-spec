@@ -1,6 +1,6 @@
 ---
-name: IMPLEMENT
-description: skill to implement an approved change that has been explored and proposed by an agent in the previous steps of the simple-spec framework.
+name: implement
+description: Implement an approved change that has completed the Explore and Propose phases.
 ---
 
 ## Purpose
@@ -61,6 +61,5 @@ The change is ready for review when all mandatory tasks are complete and relevan
 In the configured language, report changed files, task status, verification commands actually run and their actual results, and remaining limitations. Ask for explicit approval before Archive. Never report unverified success.
 
 ## Clarification and approval
-Ask the user what to do whenever workspace state, approval, task dependencies, scope, or a material requirement is unclear, or implementation exposes a contradiction. Obtain explicit approval for any material proposal change and for the transition to Archive. Approval to implement does not approve archiving. 
-If you finish the implementation of all tasks, please verify that all have been implemented. Report to the user. If any question, do not assume, always ask. After evidence that all the proposed tasks have been implemented, ask the user for verification, propose some tests before passing to the archive phase.
+Ask the user what to do whenever workspace state, approval, task dependencies, scope, or a material requirement is unclear, or implementation exposes a contradiction. Obtain explicit approval for any material proposal change and for the transition to Archive. Approval to implement does not approve archiving.
 
