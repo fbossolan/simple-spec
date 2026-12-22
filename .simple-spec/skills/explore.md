@@ -37,6 +37,34 @@ If required files or configuration are unavailable, explain the limitation rathe
 
 Do not create `proposal.md` or `tasks.md`, modify permanent specifications, or add other change files.
 
+## Notes structure and identifiers
+
+Use stable, sequential identifiers for questions and assumptions recorded in `notes.md`:
+
+- Assign every question a unique ID in the form `Q01`, `Q02`, `Q03`, and so on. Put the ID at the beginning of the question entry.
+- Keep the same question ID as it is answered or deferred. Record the answer or deferral under that entry; do not delete resolved questions or reuse their IDs.
+- Assign every assumption a unique ID in the form `A01`, `A02`, `A03`, and so on. Put the ID at the beginning of the assumption entry.
+- Track each assumption as **Open**, **Confirmed**, or **Rejected**. Do not treat an open assumption as a confirmed requirement.
+- Keep numbering sequential within each identifier type and unique within the change's notes. Do not renumber existing entries when notes are updated.
+
+Example:
+
+```markdown
+## Questions
+
+- **Q01 — Answered:** Should task records support due dates?
+  Answer: Yes, due dates are required.
+
+- **Q02 — Open:** Should users be able to assign tasks to other users?
+
+## Assumptions
+
+- **A01 — Confirmed:** The application will use the existing SQLite database.
+- **A02 — Open:** Task titles are limited to 200 characters.
+```
+
+Use these IDs consistently when referring to questions and assumptions in later phases.
+
 ## Workflow
 1. Read project guidance and configuration first. Resolve the configured functional and technical specification paths. Assess the project as greenfield or brownfield and determine whether each specification contains meaningful project-specific content. Inspect relevant code and documentation in proportion to the project and the user's requested focus. Treat code as evidence of current behavior, not automatically as intended requirements. If specifications are missing or inadequate, ask whether the user has them elsewhere; if not, propose establishing an initial baseline through Explore, Propose, Implement, and Archive.
 2. Identify the spec the user wants to develop. For a continuing change, reuse its active workspace under `<specs.directory>/changes/WIP/`. Never select a workspace under `<specs.directory>/changes/archived/` as active. If the workspace identity or state is unclear, ask the user what to do. For a legacy workspace directly under `changes/`, move it to `changes/WIP/` only after confirming that it is active, or to `changes/archived/` only after confirming it is archived and should be retained; preserve its folder name.
