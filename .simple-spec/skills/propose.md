@@ -33,6 +33,34 @@ If required files cannot be accessed, explain the limitation rather than inventi
 - `proposal.md` and `tasks.md` in the selected change workspace.
 Do not implement application code, modify permanent specifications, or modify unrelated files. A change workspace has these three required files: `notes.md`, `proposal.md`, and `tasks.md`. Do not add other change files by default.
 
+## Proposal and task identifiers
+
+Use stable identifiers to make requirements and implementation work traceable across the proposal and task plan:
+
+- Give each distinct, testable requirement in `proposal.md` a unique sequential ID: `R01`, `R02`, `R03`, and so on. Use the same sequence for functional and technical requirements; do not reuse an ID.
+- Where relevant, identify the Explore questions and assumptions that informed a requirement by referencing their existing IDs (for example, `Source: Q01, A02`). Preserve those IDs; do not create new question or assumption IDs in Propose.
+- Keep unresolved questions and open assumptions visible in the proposal by referencing their original `Q` and `A` IDs and stating whether they block implementation.
+- Keep the existing task ID convention: every task uses a unique, stable `T01`, `T02`, `T03` identifier within the change. Do not renumber tasks when the plan is revised; assign new IDs to new tasks.
+- Each task should identify the requirement IDs it covers (for example, `Covers: R01, R03`). If a task is enabling work that does not directly implement a requirement, state its purpose instead.
+- Preserve these references when presenting or updating the proposal and task plan. IDs support traceability; they do not replace clear requirement or task descriptions.
+
+Example requirement:
+
+```markdown
+- **R01 — Create and persist tasks.** Users can create tasks with a title and optional due date.
+  Source: Q01, A01.
+```
+
+Example task mapping:
+
+```markdown
+- [ ] T01 — Add task persistence
+  - Depends on: none
+  - Covers: R01
+  - [ ] Implement task storage and repository operations.
+  - [ ] Validate persistence and retrieval: `pytest tests/test_tasks.py`.
+```
+
 ## Workflow
 1. Identify the active change workspace from the user's instruction or Explore context. Select only a workspace under `changes/WIP/`; never select one under `changes/archived/` as active. Reuse the selected workspace; do not create a duplicate. If the workspace identity, state, or feature is ambiguous, ask the user what to do instead of guessing. For a legacy workspace directly under `changes/`, move it to `changes/WIP/` only after confirming it is active; if it is archived, do not use it for Propose and move it to `changes/archived/` only if the user confirms it should be retained.
 2. Read the selected workspace's `notes.md`, configuration, relevant project context, and permanent specifications at their configured paths. Use that `notes.md` as the source for the new feature proposal and task plan; do not substitute notes from another workspace.
