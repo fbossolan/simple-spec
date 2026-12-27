@@ -7,7 +7,7 @@ set -u
 MARKER_START='<!-- simple-spec:start -->'
 MARKER_END='<!-- simple-spec:end -->'
 DEFAULT_SPECS_DIR='specs'
-SKILLS='EXPLORE PROPOSE IMPLEMENT ARCHIVE'
+SKILLS='explore propose implement archive'
 
 DRY_RUN=0
 ASSUME_YES=0
