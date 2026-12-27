@@ -53,6 +53,17 @@ Preserve all existing user changes. Implement only the selected approved proposa
 6. Continue with remaining tasks while respecting dependencies and the parallel-execution rules below. If implementation reveals an important ambiguity or contradiction, pause and ask. If the proposal must change materially, obtain user approval and update `proposal.md` and `tasks.md` before continuing.
 7. Summarize changed files, completed and incomplete tasks, commands actually run and their results, and remaining limitations. Ask for explicit approval before Archive. Stop at this phase.
 
+
+
+## Structural Conformance Check
+- When the project has the installed checker at `.simple-spec/scripts/simple_spec_check.py`, run it against the selected change's `tasks.md`:
+  ```sh
+  python3 .simple-spec/scripts/simple_spec_check.py <path-to-selected-tasks.md>
+  ```
+- Treat a non-zero exit status as a structural failure to investigate before handing off the phase. Do not edit checkboxes or invent evidence just to make the check pass.
+- The checker only inspects task IDs, dependency references/cycles, implementation and validation subtasks, and evidence recorded for completed validation subtasks. It does not execute project commands or prove implementation correctness; continue the semantic and behavioral verification required by this skill.
+- If the checker is unavailable, report that structural check as unverified and continue the existing manual safeguards; do not claim it ran.
+
 ## Parallel Execution and Orchestration
 - Before implementation, analyze task dependencies and identify which tasks can safely run independently.
 - Tasks with dependencies must respect their defined execution order. Independent tasks may be delegated to subagents and executed in parallel when subagents are available.

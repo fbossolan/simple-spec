@@ -7,7 +7,7 @@ set -u
 MARKER_START='<!-- simple-spec:start -->'
 MARKER_END='<!-- simple-spec:end -->'
 DEFAULT_SPECS_DIR='specs'
-SKILLS='EXPLORE PROPOSE IMPLEMENT ARCHIVE'
+SKILLS='explore propose implement archive'
 
 DRY_RUN=0
 ASSUME_YES=0
@@ -344,6 +344,7 @@ BANNER
   for s in $SKILLS; do
     install_file ".simple-spec/skills/$s.md" copy "$SCRIPT_DIR/.simple-spec/skills/$s.md"
   done
+  install_file ".simple-spec/scripts/simple_spec_check.py" copy "$SCRIPT_DIR/.simple-spec/scripts/simple_spec_check.py"
   install_agents
   ensure_dir "$SPECS_DIR"
   install_file "$SPECS_DIR/$functional" empty
