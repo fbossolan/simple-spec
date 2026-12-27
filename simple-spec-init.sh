@@ -344,6 +344,7 @@ BANNER
   for s in $SKILLS; do
     install_file ".simple-spec/skills/$s.md" copy "$SCRIPT_DIR/.simple-spec/skills/$s.md"
   done
+  install_file ".simple-spec/scripts/simple_spec_check.py" copy "$SCRIPT_DIR/.simple-spec/scripts/simple_spec_check.py"
   install_agents
   ensure_dir "$SPECS_DIR"
   install_file "$SPECS_DIR/$functional" empty
