@@ -50,6 +50,16 @@ Compare the approved proposal and task results with the implementation. The prop
 
 
 ### 3. Verify task completion and validation evidence
+
+## Structural Conformance Check
+- When the project has the installed checker at `.simple-spec/scripts/simple_spec_check.py`, run it against the selected change's `tasks.md`:
+  ```sh
+  python3 .simple-spec/scripts/simple_spec_check.py <path-to-selected-tasks.md>
+  ```
+- Treat a non-zero exit status as a structural failure to investigate before handing off the phase. Do not edit checkboxes or invent evidence just to make the check pass.
+- The checker only inspects task IDs, dependency references/cycles, implementation and validation subtasks, and evidence recorded for completed validation subtasks. It does not execute project commands or prove implementation correctness; continue the semantic and behavioral verification required by this skill.
+- If the checker is unavailable, report that structural check as unverified and continue the existing manual safeguards; do not claim it ran.
+
 Read the task checklist and the proposal's final `Validation Strategy` section.
 - Confirm every mandatory task has a unique identifier and both its implementation and validation subtasks are checked. Do not infer completion from a checked parent task or from implementation code alone.
 - Inspect the evidence recorded for each validation subtask. Evidence must state what was actually run or manually checked and its observed result. A checkbox without evidence is insufficient.
